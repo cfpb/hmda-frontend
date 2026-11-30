@@ -65,7 +65,7 @@ function SubmissionHistory(props) {
             aria-controls={`submissions-${lei}`}
             onClick={() => handleToggleClick(lei)}
           >
-            History of your progress in this filing period
+            View history of your progress for this filing period
           </button>
           <div
             id={`submissions-${lei}`}

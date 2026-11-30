@@ -7,7 +7,14 @@ function InstitutionRefile({ status, institution, isClosed }) {
   if (!status || !status.code) return null
   if (isClosed) return null
   if (status.code === PARSED_WITH_ERRORS || status.code > VALIDATING) {
-    return <RefileButton institution={institution} isLink isSmall />
+    return (
+      <RefileButton
+        institution={institution}
+        isLink
+        isSmall
+        text='Refile with a new LAR'
+      />
+    )
   }
   return null
 }
