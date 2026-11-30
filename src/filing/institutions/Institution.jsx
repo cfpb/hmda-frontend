@@ -1,11 +1,11 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import Alert from '../../common/Alert.jsx'
+import { SIGNED } from '../constants/statusCodes.js'
 import InstitutionNameAndId from './NameAndId.jsx'
-import InstitutionStatus from './Status.jsx'
+import InstitutionStatus, { StatusBadge } from './Status.jsx'
 import InstitutionViewButton from './ViewButton.jsx'
 import InstitutionRefile from './Refile.jsx'
-import SubmissionNav from './Progress.jsx'
 import SubmissionHistory from './SubmissionHistory.jsx'
 
 function Institution({
@@ -18,6 +18,9 @@ function Institution({
   selectedPeriod,
 }) {
   const status = submission && submission.status
+  const previousSubmission = Object.values(submissionPages || {})
+    .flat()
+    .find((s) => s.status && s.status.code === SIGNED)
 
   return (
     <>
@@ -34,13 +37,19 @@ function Institution({
               name={institution.name}
               lei={institution.lei}
               filingPeriod={filing.period || selectedPeriod.period}
+              badge={
+                <StatusBadge
+                  filing={filing}
+                  submission={submission}
+                  isClosed={selectedPeriod.isClosed}
+                />
+              }
             />
-
-            <SubmissionNav submission={submission} />
 
             <InstitutionStatus
               filing={filing}
               submission={submission}
+              previousSubmission={previousSubmission}
               isClosed={selectedPeriod.isClosed}
             />
 

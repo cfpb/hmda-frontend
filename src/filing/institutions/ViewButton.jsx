@@ -29,7 +29,13 @@ function InstitutionViewButton({
 
   if (isClosed && code <= CREATED) return null
   if (code === FAILED || isStalled) {
-    return <RefileButton className='ViewButton' institution={institution} />
+    return (
+      <RefileButton
+        className='ViewButton'
+        institution={institution}
+        text='Restart and upload a new file'
+      />
+    )
   }
   if (code <= CREATED) {
     text = `Upload your ${isBeta() ? 'test file' : 'official file'}`
