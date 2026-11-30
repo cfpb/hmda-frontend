@@ -3,39 +3,119 @@
 }
 
 .Institutions .institution {
+  margin-top: 4rem;
+  border: 1px solid #d6d7d9;
+}
+
+.Institutions .institution:first-of-type {
   margin-top: 2rem;
 }
 
 .Institutions .institution .current-status {
-  background-color: #f1f1f1;
-  padding: 1em;
+  background-color: #ffffff;
+  padding: 1.5rem 2rem 2rem;
 }
 
-.Institutions .institution h3 {
-  margin-top: 0;
+.Institutions .institution .institution-header {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d6d7d9;
 }
 
-.Institutions .institution h3 .details-icon {
-  float: right;
-  cursor: pointer;
+.Institutions .institution .institution-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.7rem;
 }
 
-.Institutions .institution h3 .details-icon {
-  width: 20px;
-  height: 20px;
-  margin-top: 3px;
+.Institutions .institution .institution-header h3 svg {
+  flex-shrink: 0;
+  fill: #212121;
 }
 
-.Institutions .institution h3 .details-icon:hover svg {
-  border-radius: 50%;
-  fill: #0071bc;
+.Institutions .institution .institution-separator {
+  color: #aeb0b5;
 }
 
-.Institutions .institution h3 .details-icon svg {
-  width: 100%;
-  height: 100%;
+.Institutions .institution .institution-lei {
+  color: #0071bc;
+  font-family: SourceSansProBold;
+  text-decoration: none;
+}
+
+.Institutions .institution .institution-lei:hover {
+  text-decoration: underline;
+}
+
+.Institutions .institution .status-badge {
+  padding: 0.3rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: SourceSansProBold;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.Institutions .institution .status-badge--info {
+  border-color: #5fc2d8;
+  background-color: #99deea;
+  color: #212121;
+}
+
+.Institutions .institution .status-badge--success {
+  border-color: #57a55e;
+  background-color: #70e17b;
+  color: #212121;
+}
+
+.Institutions .institution .status-badge--warning {
+  border-color: #f0b32c;
+  background-color: #ffbe2e;
+  color: #212121;
+}
+
+.Institutions .institution .current-status > .ViewButton {
+  margin-top: 2rem;
+  padding: 1.4rem 2rem;
+  font-size: 1.6rem;
+  line-height: 1.6rem;
+}
+
+.Institutions .institution .current-status > .RefileButton.link {
+  margin: 0 0 0 2rem;
+  padding: 0;
+  color: #e31c3d;
+  font-family: SourceSansProBold;
+  font-size: 1.6rem;
+  text-decoration: underline;
+}
+
+.Institutions .institution .current-status > .RefileButton.link:hover {
+  color: #cd2025;
+}
+
+.Institutions .institution .refile-notice {
+  margin-bottom: 2rem;
+  padding: 1.5rem 2rem;
+  background-color: #e7f6f8;
+}
+
+.Institutions .institution .refile-notice h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.Institutions .institution .refile-notice p {
+  margin: 0;
 }
 
 .Institutions .institution .previous-submissions h4 {
@@ -81,6 +161,18 @@
 
 .Institutions header {
   margin: 0;
+}
+
+.Institutions .filings-heading {
+  margin-top: 3rem;
+  margin-bottom: 0;
+}
+
+.Institutions .YearSelector h2,
+.Institutions .filings-heading,
+.Institutions .missing_insitutions_container h2 {
+  color: #43484e;
+  font-size: 3.2rem;
 }
 
 .Institutions header h2 {
