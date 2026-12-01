@@ -163,7 +163,9 @@ export function AnnouncementBanner({
   }
 
   // GHE #5975, remove the three lines below after FIG announcement period
-  announcements.unshift(
+  announcements.splice(
+    1,
+    0,
     <CustomFigAndBetaAnnouncement key='custom-fig-and-beta-announcement' />,
   )
 
