@@ -8,13 +8,13 @@ import { ShowUserName } from '../common/ShowUserName'
 import * as AccessToken from '../common/api/AccessToken.js'
 import { getKeycloak, initKeycloak } from '../common/api/Keycloak.js'
 import { PERIODS } from '../deriveConfig'
-import { USER_FOUND, USER_SIGNED_OUT } from './constants'
 import isRedirecting from './actions/isRedirecting.js'
 import updateFilingPeriod from './actions/updateFilingPeriod.js'
 import { splitYearQuarter } from './api/utils.js'
 import './app.css'
 import BrowserBlocker from './common/BrowserBlocker.jsx'
 import { FilingAnnouncement } from './common/FilingAnnouncement'
+import { USER_FOUND, USER_SIGNED_OUT } from './constants'
 import ConfirmationModal from './modals/confirmationModal/container.jsx'
 import { login, refresh } from './utils/keycloak.js'
 
@@ -28,6 +28,7 @@ function AppContainer({
   redirecting,
   filingPeriod,
   selectedPeriod,
+  isLoggedIn,
   history,
   location,
   match,
@@ -165,8 +166,10 @@ function AppContainer({
     })
   }
 
+  const isLoginPage = isHome() && (!isLoggedIn || maintenanceMode)
+
   return (
-    <div className='AppContainer'>
+    <div className={`AppContainer${isLoginPage ? ' filing-login' : ''}`}>
       <a className='skipnav' href='#main-content'>
         Skip to main content
       </a>
@@ -203,6 +206,7 @@ function mapStateToProps(state, ownProps) {
     filingPeriod,
     filingPeriodOptions,
     selectedPeriod,
+    isLoggedIn: Boolean(state.app.user?.oidc),
   }
 }
 
