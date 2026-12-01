@@ -64,13 +64,26 @@
   white-space: nowrap;
 }
 
-.login-card .login-button {
+.login-card .login-button:not(:disabled) {
   background-color: #265d9d;
 }
 
-.login-card .login-button:hover {
+.login-card .login-button:not(:disabled):hover {
   background-color: #1f498f;
 }
+
+.login-card .login-button:disabled {
+  pointer-events: auto;
+}
+
+.login-card .login-button:disabled .login-gov-icon-button {
+  display: none;
+}
+
+.login-card .login-button:disabled .login-gov-icon-button--disabled {
+  display: block;
+}
+
 
 .login-card .create-account-button {
   box-shadow: inset 0 0 0 2px #25437c;
@@ -85,6 +98,10 @@
 
 .login-gov-icon-button {
   width: 125px;
+}
+
+.login-gov-icon-button--disabled {
+  display: none;
 }
 
 .login-help {

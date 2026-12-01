@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import loginGovGrayLogo from '../images/login-gov-logo-gray.svg'
 import loginGovWhiteLogo from '../images/login-gov-logo-white.svg'
 import { login } from '../utils/keycloak.js'
 import FilingPeriodsCard from './FilingPeriodsCard'
@@ -65,6 +66,12 @@ const LoginHeader = ({
                     src={loginGovWhiteLogo}
                     className='login-gov-icon-button'
                     alt='Login.Gov Logo (white)'
+                  />
+                  <img
+                    src={loginGovGrayLogo}
+                    className='login-gov-icon-button login-gov-icon-button--disabled'
+                    alt=''
+                    aria-hidden='true'
                   />
                 </button>
                 <a
