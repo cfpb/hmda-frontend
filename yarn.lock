@@ -8484,7 +8484,7 @@ __metadata:
     highcharts: "npm:^11.4.9"
     highcharts-react-official: "npm:^3.2.3"
     html-to-image: "npm:1.11.11"
-    http-proxy-middleware: "npm:2.0.10"
+    http-proxy-middleware: "npm:2.0.12"
     jest: "npm:^29.7.0"
     jest-environment-jsdom: "npm:^30.2.0"
     jspdf: "npm:4.2.1"
@@ -8615,9 +8615,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"http-proxy-middleware@npm:2.0.10":
-  version: 2.0.10
-  resolution: "http-proxy-middleware@npm:2.0.10"
+"http-proxy-middleware@npm:2.0.12":
+  version: 2.0.12
+  resolution: "http-proxy-middleware@npm:2.0.12"
   dependencies:
     "@types/http-proxy": "npm:^1.17.8"
     http-proxy: "npm:^1.18.1"
@@ -8629,7 +8629,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/express":
       optional: true
-  checksum: 10c0/363cd25fbac18f851af93cea34ac7068656413c9af5af12d3b2a127adc70623d2c0d6e9e12037bbac5a4744b762fd9f89fb16e16c29ad06af2b17766890c1b26
+  checksum: 10c0/936de47044566f0c0721ca7d72d52787ceeea654c53369452e7cf10b1faacb5af7212b62de94fc3dbfb760631fa00664eba78bebd5612ab819950b0078ab02f4
   languageName: node
   linkType: hard
 
