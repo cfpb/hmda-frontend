@@ -44,6 +44,30 @@
   margin: 0 auto;
 }
 
+/* Give announcements a gray background that matches the rest of the page */
+.Filing.App .filing-login .Announcement {
+  max-width: 100%;
+  padding: 2.4rem 3.2rem;
+  background-color: #f1f1f1;
+}
+
+.Filing.App .filing-login .Announcement > .alert {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Kill the login header's top padding when there's an announcement */
+.Filing.App .filing-login .Announcement + .FilingHome .login-header-container {
+  padding-top: 0;
+}
+
+@media screen and (max-width: 1023px) {
+  .Filing.App .filing-login .Announcement {
+    padding-right: 2.4rem;
+    padding-left: 2.4rem;
+  }
+}
+
 .Filing.App .lead-paragraph {
   color: #101820;
   font-size: 2rem;
