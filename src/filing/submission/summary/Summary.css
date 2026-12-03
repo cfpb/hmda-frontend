@@ -16,10 +16,6 @@
   font-size: 3rem;
 }
 
-.Summary .info-section {
-  border-top: 1px solid #dadada;
-}
-
 .Summary .info-section h3 {
   margin-top: 0.5em;
 }
@@ -28,25 +24,30 @@
 .Summary .info-section-lead {
   color: #323a45;
   margin-top: 0.5em;
-  margin-bottom: 0;
+  margin-bottom: 1em;
 }
 
 .Summary .info-section-lead {
-  font-size: 1em;
-  color: #666;
+  font-size: 1.17em;
+  color: inherit;
   margin: 0.75em 0;
 }
 
 .Summary .section-heading {
   display: flex;
   flex-flow: row nowrap;
-  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4em;
   background: #eee;
   padding: 0 0.5em;
 }
 
 .Summary .section-heading .info-section-lead {
   margin-right: 1em;
+}
+
+.Summary dl {
+  margin-bottom: 2.5em;
 }
 
 .Summary dt {
@@ -73,7 +74,7 @@
 }
 
 .Summary .external.link {
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .Summary .external.link.dotted {

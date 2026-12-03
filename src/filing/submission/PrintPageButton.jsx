@@ -1,5 +1,5 @@
 import React from 'react'
-import PrinterIcon from '../images/printer.svg?react'
+import Icon from '../../common/uswds/components/Icon'
 import './PrintPageButton.css'
 
 function clickHandler(e) {
@@ -12,8 +12,8 @@ function PrintPageButton() {
   return (
     <div className='print-page-container'>
       <button className='print-page' onClick={clickHandler}>
-        <PrinterIcon className='icon' alt='printer' />
-        Print
+        <Icon iconName='print' />
+        Print receipt
       </button>
     </div>
   )

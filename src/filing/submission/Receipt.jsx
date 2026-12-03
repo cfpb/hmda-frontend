@@ -1,10 +1,9 @@
-import React from 'react'
 import PropTypes from 'prop-types'
 import Alert from '../../common/Alert.jsx'
-import PrintPageButton from './PrintPageButton'
 import { isBeta } from '../../common/Beta.jsx'
-import { formatReceiptTime } from '../utils/date.js'
 import { SIGNED } from '../constants/statusCodes.js'
+import { formatReceiptTime } from '../utils/date.js'
+import PrintPageButton from './PrintPageButton'
 
 function Receipt({ status, timestamp, receipt, filingPeriod, email }) {
   const { code } = status
@@ -29,18 +28,28 @@ function Receipt({ status, timestamp, receipt, filingPeriod, email }) {
   }
   return (
     <section className='RefileWarning'>
-      <Alert type='success' heading='HMDA filing accepted!'>
+      <Alert
+        type='success'
+        heading={`Congratulations, your ${filingPeriod} HMDA filing has been accepted!`}
+      >
         <div>
-          Congratulations, you have successfully completed your HMDA filing for{' '}
-          {filingPeriod}!
-          <br />
-          Your data and signature were received and recorded on{' '}
-          <strong>{formatReceiptTime(timestamp)}</strong>.
-          <br />
-          Your receipt number for this submission is <strong>{receipt}</strong>.
-          <br />
-          <br />A copy of this receipt has been sent to <strong>{email}</strong>
-          .
+          <ul className='receipt-notification'>
+            <li>
+              Your filing was submitted by {email} on{' '}
+              <strong>{formatReceiptTime(timestamp)}</strong>.
+            </li>
+            <li>
+              Your receipt number for this submission is{' '}
+              <strong>{receipt}</strong>.
+            </li>
+            <li>
+              A receipt was sent to <strong>{email}</strong>.
+            </li>
+            <li>
+              To stay informed, visit the{' '}
+              <a href='/updates-notes'>HMDA Platform news and updates page</a>.
+            </li>
+          </ul>
           <PrintPageButton />
         </div>
       </Alert>

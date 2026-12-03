@@ -90,7 +90,7 @@ export const formatReceiptTime = (timeToFormat) => {
 
   const date = new Date(timeToFormat)
 
-  return `${date.toLocaleDateString('en-US', options)},${
+  return `${date.toLocaleDateString('en-US', options)}, at${
     date.toLocaleString('en-US', timezone).split(',')[1]
   } ET`
 }

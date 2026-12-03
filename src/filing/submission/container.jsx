@@ -49,18 +49,19 @@ const renderByCode = (code, page, lei, selectedPeriod) => {
   } else if (page === 'submission') {
     if (isBeta()) {
       toRender.push(<BetaAlertComplete filingPeriod={period} />)
-      toRender.push(<Summary filingPeriod={period} />)
+      toRender.push(<Summary filingPeriod={period} lei={lei} />)
       toRender.push(<BetaAlertComplete filingPeriod={period} />)
     } else {
       // at the top of the page
-      if (code !== SIGNED) toRender.push(<ReadyToSign isPassed={isPassed} />)
+      if (code !== SIGNED && isPassed)
+        toRender.push(<ReadyToSign isPassed={isPassed} />)
 
       toRender.push(<ReceiptContainer />)
+      toRender.push(<Summary filingPeriod={period} lei={lei} />)
       toRender.push(<IRSReport lei={lei} filingPeriod={period} />)
-      toRender.push(<Summary filingPeriod={period} />)
 
       // and just before the signature
-      if (code !== SIGNED) {
+      if (code !== SIGNED && isPassed) {
         toRender.push(<ReadyToSign isPassed={isPassed} />)
       }
       toRender.push(<Signature lei={lei} isPassed={isPassed} />)

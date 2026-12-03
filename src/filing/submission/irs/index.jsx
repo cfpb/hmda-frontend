@@ -24,7 +24,7 @@ function IRSReport({ filingPeriod, lei }) {
   return (
     <section className='IRSReport'>
       <header>
-        <h2>Institution Register Summary</h2>
+        <h2>Institution Register Summary (IRS)</h2>
         {quarter && quarterlyInURL.includes(quarter) ? (
           <p>{noQuarterlyIRSReportText}</p>
         ) : (
@@ -33,19 +33,17 @@ function IRSReport({ filingPeriod, lei }) {
               During the {filingPeriod} filing period, the IRS will be made
               available in the HMDA Platform after signing and submitting your
               HMDA data. The IRS will not be available immediately. Please check
-              back shortly after submitting your data to access your IRS.
-            </p>
-            <DownloadIRS period={filingPeriod} lei={lei} />
-            <p className='text-small'>
-              Loan amounts in the IRS are binned and disclosed in accordance
-              with the 2018 HMDA data publication policy guidance. An overview
-              of the policy guidance can be found in this{' '}
+              back shortly after submitting your data to access your IRS. Loan
+              amounts in the IRS are binned and disclosed in accordance with the
+              2018 HMDA data publication policy guidance. An overview of the
+              policy guidance can be found in this{' '}
               <ExternalLink
                 url='https://www.consumerfinance.gov/documents/7052/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf'
                 text='executive summary'
               />
               .
             </p>
+            <DownloadIRS period={filingPeriod} lei={lei} />
           </>
         )}
       </header>

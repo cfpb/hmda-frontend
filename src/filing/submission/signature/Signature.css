@@ -1,10 +1,13 @@
 .Signature {
-  margin: 3em 0 0;
+  margin: 0 0 2em;
 }
 
 .Signature header {
   max-width: 77rem;
   margin-bottom: 2em;
+}
+#signature header {
+  margin-bottom: 1.25em;
 }
 .Signature h2 {
   font-size: 3rem;
@@ -38,19 +41,38 @@
 }
 
 .Signature input {
-  margin-top: 0.75em;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-top: 0.25em;
   vertical-align: top;
+}
+
+.Signature input:checked:disabled {
+  appearance: none;
+  border-radius: 2px;
+  background: #757575 url('../../images/correct8.svg') center / 100% no-repeat;
 }
 
 .Signature label {
   display: inline-block;
   margin-left: 0.5em;
-  max-width: 77rem;
+  max-width: min(77rem, calc(100% - 3rem));
 }
 
 .SignatureActions {
   display: flex;
+  margin-top: 2em;
   gap: 1rem;
   align-items: center;
   flex-wrap: wrap;
+}
+
+@media screen and (max-width: 479px) {
+  .SignatureActions button {
+    width: 100%;
+  }
+
+  .SignatureActions .usa-button {
+    margin-right: 0;
+  }
 }
