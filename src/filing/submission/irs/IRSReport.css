@@ -3,7 +3,7 @@
 }
 .IRSReport h2 {
   font-size: 3rem;
-  margin-top: 0;
+  margin-top: 0.5em;
 }
 .IRSReport .font-lead {
   color: #323a45;
@@ -39,7 +39,6 @@
   -webkit-font-smoothing: unset;
   background-color: transparent;
   color: #0071bc;
-  font-family: SourceSansPro;
   font-size: 1.6rem;
   font-weight: normal;
   margin: 0;
@@ -53,7 +52,6 @@
 
 .IRSReport .download-irs {
   display: inline;
-  margin-left: 5px;
 }
 
 .IRSReport .status {

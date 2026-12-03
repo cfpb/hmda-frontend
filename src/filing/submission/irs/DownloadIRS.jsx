@@ -1,5 +1,5 @@
 import FileSaver from 'file-saver'
-import React, { useState, useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { IRS } from '../../../common/s3/fileProxy.js'
 import { fetchData } from '../../api/fetch.js'
 import { error } from '../../utils/log.js'
@@ -62,11 +62,13 @@ export function DownloadIRS({ period, lei }) {
 
   return (
     <p className='flex-inline'>
-      When ready, the IRS will be available for{' '}
-      <button className='download-irs' onClick={clickHandler}>
-        download here
-      </button>
-      .
+      <strong>
+        When ready, the IRS will be available for{' '}
+        <button className='download-irs' onClick={clickHandler}>
+          download here
+        </button>
+        .
+      </strong>
       <DownloadStatus success={irsReady} />
     </p>
   )

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types'
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import ExternalLink from '../../../common/ExternalLink'
-import SlimAlert from '../../../common/SlimAlert'
+import { Link } from 'react-router-dom'
 import fetchSummary from '../../actions/fetchSummary.js'
 import { splitYearQuarter } from '../../api/utils'
 
@@ -12,7 +12,6 @@ const tsSchemaLink = () => (
   <ExternalLink
     url='/documentation/publications/loan-level-datasets/ts-data-fields'
     text='Transmittal Sheet'
-    className='dotted'
   />
 )
 
@@ -21,7 +20,7 @@ const tsSchemaLink = () => (
  * Component can be found within the UI when viewing a completed filing
  */
 
-function Summary({ filingPeriod }) {
+function Summary({ filingPeriod, lei }) {
   const dispatch = useDispatch()
   const { isFetching, submission, ts } = useSelector(
     (state) => state.app.summary,
@@ -43,34 +42,26 @@ function Summary({ filingPeriod }) {
   return (
     <section className='Summary' id='summary'>
       <header>
-        <SlimAlert emoji='📢'>
-          View the latest{' '}
-          <a href='/updates-notes'>HMDA Platform news and updates</a>
-        </SlimAlert>
-        <h2>HMDA Filing Summary</h2>
+        <h2>Step 5 of 5: Review and submit your HMDA filing</h2>
         <p className='font-lead'>
-          You have completed the verification process for your HMDA data.
-        </p>
-        <p className='font-lead'>
-          The values below come from your {tsSchemaLink()}, the first row of
-          your LAR file.
-        </p>
-        <p className='emphasize'>
-          Please review your Respondent Information and submit any necessary
-          corrections.
+          Please review your filing summary below. If you discover any errors in
+          the respondent information or file information, you will need to
+          update the {tsSchemaLink()} (the first row of your LAR file), and{' '}
+          <Link to={`/filing/${filingPeriod}/${lei}/upload`}>
+            resubmit your data
+          </Link>{' '}
+          for {filingPeriod}.
+          <strong>
+            {' '}
+            Once you have verified that your information below is correct, sign
+            your filing at the bottom of this page.
+          </strong>
         </p>
       </header>
       <div className='info'>
-        <div className='note'>
-          <span className='point'>*</span>
-          <p className='emphasize'>
-            To make changes, update your Transmittal Sheet and resubmit your
-            data for {filingPeriod}.
-          </p>
-        </div>
         <section className='info-section'>
           <div className='section-heading'>
-            <h3>Respondent Information *</h3>
+            <h3>Respondent Information:</h3>
             <p className='info-section-lead'>
               Institution identifiers and contact details
             </p>
@@ -88,13 +79,13 @@ function Summary({ filingPeriod }) {
             <dd>{ts.contact ? ts.contact.name : null}</dd>
             <dt>Phone:</dt>
             <dd>{ts.contact ? ts.contact.phone : null}</dd>
-            <dt>Email</dt>
+            <dt>Email:</dt>
             <dd>{ts.contact ? ts.contact.email : null}</dd>
           </dl>
         </section>
         <section className='info-section'>
           <div className='section-heading flex'>
-            <h3>File Information *</h3>
+            <h3>File Information:</h3>
             <p className='info-section-lead'>
               Filing Period details and LAR count
             </p>
@@ -123,6 +114,7 @@ function Summary({ filingPeriod }) {
 
 Summary.propTypes = {
   filingPeriod: PropTypes.string.isRequired,
+  lei: PropTypes.string,
 }
 
 export default Summary

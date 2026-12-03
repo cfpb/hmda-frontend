@@ -98,7 +98,7 @@ function Signature({ lei, isPassed }) {
   return (
     <section className='Signature' id='signature'>
       <header>
-        <h2>Signature</h2>
+        <h2>Sign and submit HMDA data</h2>
         <p className='font-lead'>
           To complete your official regulatory submission, select the checkbox
           below to certify the accuracy and completeness of the data submitted.
@@ -121,9 +121,11 @@ function Signature({ lei, isPassed }) {
             onChange={(e) => onSignatureCheck(e.target.checked)}
           />
           <label htmlFor='signatureAuth'>
-            I am an authorized representative of my institution with knowledge
-            of the data submitted and I am certifying the accuracy and
-            completeness of the data submitted.
+            <strong>
+              I am an authorized representative of my institution with knowledge
+              of the data submitted and I am certifying the accuracy and
+              completeness of the data submitted.
+            </strong>
           </label>
         </li>
       </ul>

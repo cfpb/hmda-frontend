@@ -12,6 +12,10 @@
   margin-bottom: 0;
 }
 
+.SubmissionContainer strong {
+  font-family: SourceSansProBold;
+}
+
 /*
 * PRINT STYLES 
 */
