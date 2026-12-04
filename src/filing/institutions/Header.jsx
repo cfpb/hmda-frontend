@@ -1,11 +1,10 @@
-import React from 'react'
 import PropTypes from 'prop-types'
-import { splitYearQuarter } from '../api/utils.js'
 import { isBeta } from '../../common/Beta.jsx'
+import { splitYearQuarter } from '../api/utils.js'
 import { HeaderBeforeOpen } from './HeaderBeforeOpen.jsx'
-import { HeaderOpen } from './HeaderOpen'
-import { HeaderEnded } from './HeaderEnded'
 import { HeaderClosed } from './HeaderClosed'
+import { HeaderEnded } from './HeaderEnded'
+import { HeaderOpen } from './HeaderOpen'
 
 function InstitutionsHeader({ selectedPeriod }) {
   if (!selectedPeriod.period || isBeta()) return null

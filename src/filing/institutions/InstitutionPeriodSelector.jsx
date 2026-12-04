@@ -39,7 +39,7 @@ function InstitutionPeriodSelector({
 
   return (
     <div className='YearSelector'>
-      <h2>Select a filing period</h2>
+      <h2>1. Select a filing period</h2>
       <Select
         value={yearOpt}
         options={yearOptions(filingPeriodOptions.options)}

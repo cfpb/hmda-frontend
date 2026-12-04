@@ -2,7 +2,7 @@ import PropTypes from 'prop-types'
 import { Component } from 'react'
 import { Link, Redirect } from 'react-router-dom'
 import Alert from '../../common/Alert.jsx'
-import { splitYearQuarter } from '../api/utils.js'
+import { formatPeriodLabel, splitYearQuarter } from '../api/utils.js'
 import ErrorWarning from '../common/ErrorWarning.jsx'
 import sortInstitutions from '../utils/sortInstitutions.js'
 import { FilteredOutList } from './FilteredOutList'
@@ -253,6 +253,10 @@ export default class Institutions extends Component {
             hasQuarterlyFilers={hasQuarterlyFilers}
             filingPeriodOptions={filingPeriodOptions}
           />
+
+          <h2 className='filings-heading'>
+            2. Filings for {formatPeriodLabel(filingPeriod)}
+          </h2>
 
           {_whatToRender(this.props)}
 
