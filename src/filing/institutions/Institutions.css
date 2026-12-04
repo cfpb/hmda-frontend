@@ -4,7 +4,7 @@
 
 .Institutions .institution {
   margin-top: 4rem;
-  border: 1px solid #d6d7d9;
+  border: 1px solid #bfbfbf;
 }
 
 .Institutions .institution:first-of-type {
@@ -23,7 +23,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #d6d7d9;
+  border-bottom: 1px solid #bfbfbf;
 }
 
 .Institutions .institution .institution-header h3 {
@@ -41,12 +41,12 @@
 
 .Institutions .institution .institution-separator {
   color: #aeb0b5;
+  font-family: SourceSansPro;
 }
 
 .Institutions .institution .institution-lei {
   color: #0071bc;
   font-family: SourceSansProBold;
-  text-decoration: none;
 }
 
 .Institutions .institution .institution-lei:hover {
@@ -57,8 +57,8 @@
   padding: 0.3rem 1rem;
   border: 1px solid transparent;
   border-radius: 2px;
-  font-family: SourceSansProBold;
   font-size: 1.6rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1;
   text-transform: uppercase;

@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types'
-import CSVDownload from '../common/CSVContainer.jsx'
 import {
   CREATED,
   FAILED,
@@ -10,8 +9,7 @@ import {
   QUALITY_EDITS,
   SIGNED,
   SYNTACTICAL_VALIDITY_EDITS,
-  VALIDATED,
-  VALIDATING,
+  VALIDATED
 } from '../constants/statusCodes.js'
 import { ordinalHour } from '../utils/date.js'
 
@@ -119,14 +117,6 @@ function InstitutionStatus({
       ) : null}
       <h4>{statusStep(currSubmission, isClosed) || heading}</h4>
       <p>{body}</p>
-      {code > VALIDATING ? (
-        <div className='text-small' style={{ lineHeight: '1.5em' }}>
-          <CSVDownload
-            submission={currSubmission}
-            text='Download edit report'
-          />
-        </div>
-      ) : null}
     </section>
   )
 }
