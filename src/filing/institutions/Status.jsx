@@ -57,18 +57,17 @@ export function StatusBadge({ submission, filing, isClosed }) {
 function statusStep(submission, isClosed) {
   const { code } = submission.status
 
-  if (code === SIGNED) return { heading: 'Step 5 of 5: Submission accepted' }
+  if (code === SIGNED) return 'Step 5 of 5: Submission accepted'
   if (code === CREATED)
     return isClosed
-      ? { heading: 'Filing was not completed for this period' }
-      : { heading: 'Step 1: Upload your LAR file to begin' }
+      ? 'Filing was not completed for this period'
+      : 'Step 1: Upload your LAR file to begin'
   if (code === PARSED_WITH_ERRORS || code === SYNTACTICAL_VALIDITY_EDITS)
-    return { heading: 'Step 2 of 5: Syntactical and validity edits' }
-  if (code === QUALITY_EDITS) return { heading: 'Step 3 of 5: Quality edits' }
-  if (code === MACRO_EDITS)
-    return { heading: 'Step 4 of 5: Macro quality edits' }
+    return 'Step 2 of 5: Syntactical and validity edits'
+  if (code === QUALITY_EDITS) return 'Step 3 of 5: Quality edits'
+  if (code === MACRO_EDITS) return 'Step 4 of 5: Macro quality edits'
   if (code === NO_MACRO_EDITS || code === VALIDATED)
-    return { heading: 'Step 5 of 5: Review and submit' }
+    return 'Step 5 of 5: Review and submit'
 
   return null
 }
@@ -108,8 +107,6 @@ function InstitutionStatus({
     body = 'The filing period is closed and no longer able to accept HMDA data.'
   }
 
-  const step = statusStep(currSubmission, isClosed)
-
   return (
     <section className='status'>
       {refileInProgress ? (
@@ -120,7 +117,7 @@ function InstitutionStatus({
           <p>{refileNotice(previousSubmission)}</p>
         </div>
       ) : null}
-      <h4>{step ? step.heading : heading}</h4>
+      <h4>{statusStep(currSubmission, isClosed) || heading}</h4>
       <p>{body}</p>
       {code > VALIDATING ? (
         <div className='text-small' style={{ lineHeight: '1.5em' }}>
