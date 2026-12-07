@@ -38,7 +38,7 @@ const formatPeriod = (periodString) => {
  */
 
 function FilingPeriodsCard({ timedGuards }) {
-  const currentYear = '2025'
+  const currentYear = '2026'
   const nextYear = (parseInt(currentYear) + 1).toString()
 
   const currentYearData = timedGuards[currentYear]
