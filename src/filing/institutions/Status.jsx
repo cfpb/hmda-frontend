@@ -9,7 +9,7 @@ import {
   QUALITY_EDITS,
   SIGNED,
   SYNTACTICAL_VALIDITY_EDITS,
-  VALIDATED
+  VALIDATED,
 } from '../constants/statusCodes.js'
 import { ordinalHour } from '../utils/date.js'
 
@@ -52,7 +52,7 @@ export function StatusBadge({ submission, filing, isClosed }) {
 }
 
 // Step X of 5 for the status heading
-function statusStep(submission, isClosed) {
+function statusStep(submission, isClosed, qualityOverride) {
   const { code } = submission.status
 
   if (code === SIGNED) return 'Step 5 of 5: Submission accepted'
@@ -62,7 +62,8 @@ function statusStep(submission, isClosed) {
       : 'Step 1: Upload your LAR file to begin'
   if (code === PARSED_WITH_ERRORS || code === SYNTACTICAL_VALIDITY_EDITS)
     return 'Step 2 of 5: Syntactical and validity edits'
-  if (code === QUALITY_EDITS) return 'Step 3 of 5: Quality edits'
+  if (code === QUALITY_EDITS || (code === MACRO_EDITS && qualityOverride))
+    return 'Step 3 of 5: Quality edits'
   if (code === MACRO_EDITS) return 'Step 4 of 5: Macro quality edits'
   if (code === NO_MACRO_EDITS || code === VALIDATED)
     return 'Step 5 of 5: Review and submit'
@@ -115,7 +116,9 @@ function InstitutionStatus({
           <p>{refileNotice(previousSubmission)}</p>
         </div>
       ) : null}
-      <h4>{statusStep(currSubmission, isClosed) || heading}</h4>
+      <h4>
+        {statusStep(currSubmission, isClosed, qualityOverride) || heading}
+      </h4>
       <p>{body}</p>
     </section>
   )
