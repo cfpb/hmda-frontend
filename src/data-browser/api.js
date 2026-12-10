@@ -78,12 +78,11 @@ export function makeFilersUrl(obj) {
   return url
 }
 
-export function runFetch(url) {
-  const headers = { Accept: 'application/json' }
-
+export function runFetch(url, options = {}) {
   const fetchOptions = {
     method: 'GET',
-    headers,
+    ...options,
+    headers: { Accept: 'application/json', ...options.headers },
   }
 
   return fetch(url, fetchOptions).then((response) => {

@@ -60,7 +60,9 @@ const CompleteProfile = (props) => {
 
       let endpoint = `${window.location.origin}/v2/public/institutions?domain=${emailDomain}`
 
-      runFetch(endpoint)
+      runFetch(endpoint, {
+        headers: { Authorization: `Bearer ${AccessToken.get()}` }
+      })
         .then((data) =>
           createAssociatedInstitutionsList(
             associatedLEIsWithUser,
