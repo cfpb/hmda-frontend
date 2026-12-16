@@ -9,6 +9,7 @@ import {
   QUALITY_EDITS,
   SIGNED,
   SYNTACTICAL_VALIDITY_EDITS,
+  UNINITIALIZED,
   VALIDATED,
 } from '../constants/statusCodes.js'
 import { ordinalHour } from '../utils/date.js'
@@ -29,7 +30,10 @@ const defaultSubmission = (closed) => ({
 
 // The little badge at the top of institution cards
 export function statusBadge(submission, filing, isClosed) {
-  const currSubmission = submission || defaultSubmission(isClosed)
+  const currSubmission =
+    submission.status.code !== UNINITIALIZED
+      ? submission
+      : defaultSubmission(isClosed)
   const { code } = currSubmission.status
   const refileInProgress =
     filing && filing.status && filing.status.code === 3 && code !== SIGNED
@@ -77,7 +81,10 @@ function InstitutionStatus({
   isClosed,
   previousSubmission,
 }) {
-  const currSubmission = submission || defaultSubmission(isClosed)
+  const currSubmission =
+    submission.status.code !== UNINITIALIZED
+      ? submission
+      : defaultSubmission(isClosed)
   const { isStalled } = currSubmission
   const { code, message, description } = currSubmission.status
   const qualityOverride =
