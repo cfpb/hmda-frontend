@@ -42,7 +42,7 @@ export function statusBadge(submission, filing, isClosed) {
     return isClosed
       ? { text: 'No data submitted', type: 'warning' }
       : { text: 'Ready to start', type: 'info' }
-  if (code === NO_MACRO_EDITS) return { text: 'Ready to submit', type: 'info' }
+  if (code === VALIDATED) return { text: 'Ready to submit', type: 'info' }
   return { text: 'In progress', type: 'info' }
 }
 
