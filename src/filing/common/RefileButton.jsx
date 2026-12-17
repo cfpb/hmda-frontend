@@ -5,7 +5,14 @@ import { useDispatch } from 'react-redux'
 import showConfirm from '../actions/showConfirm.js'
 import setLei from '../actions/setLei.js'
 
-function RefileButton({ institution, isLink, isLower, isSmall, className }) {
+function RefileButton({
+  institution,
+  isLink,
+  isLower,
+  isSmall,
+  className,
+  text = 'Upload a new file',
+}) {
   const dispatch = useDispatch()
 
   const showConfirmModal = () => {
@@ -42,7 +49,7 @@ function RefileButton({ institution, isLink, isLower, isSmall, className }) {
         showConfirmModal()
       }}
     >
-      Upload a new file
+      {text}
     </button>
   )
 }
@@ -52,6 +59,7 @@ RefileButton.propTypes = {
   isLink: PropTypes.bool,
   isLower: PropTypes.bool,
   isSmall: PropTypes.bool,
+  text: PropTypes.string,
 }
 
 export default RefileButton

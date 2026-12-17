@@ -10,21 +10,24 @@
   background-color: #f1f1f1;
   font-family: SourceSansPro;
   list-style: none;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
   width: 100%;
 }
 
 .SubmissionHistory .accordion-button {
-  background-color: #d6d7d9 !important;
+  background-color: #f1f1f1 !important;
   background-image: url('../images/minus.png');
   background-image: url('../images/minus.svg');
   background-position: right 2rem center;
   background-repeat: no-repeat;
   background-size: 1.5rem;
   border-radius: 0;
+  border-top: 1px solid #d6d7d9;
   color: #212121;
   cursor: pointer;
   display: inline-block;
+  font-family: SourceSansProBold;
+  font-size: 1.6rem;
   margin-top: 0;
   padding: 1.5rem 5.5rem 1.5rem 2rem;
   text-align: left;
@@ -38,8 +41,7 @@
 
 .SubmissionHistory .accordion-content {
   background-color: #ffffff;
-  border: 3px solid #f1f1f1;
-  border-top: none;
+  border-top: 1px solid #d6d7d9;
   overflow: auto;
   padding: 1em;
 }

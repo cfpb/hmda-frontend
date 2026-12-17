@@ -1,17 +1,16 @@
-import React from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
-import RefileButton from '../common/RefileButton'
 import { isBeta } from '../../common/Beta'
+import RefileButton from '../common/RefileButton'
 
 import {
-  FAILED,
   CREATED,
-  PARSED_WITH_ERRORS,
-  NO_SYNTACTICAL_VALIDITY_EDITS,
-  VALIDATING,
+  FAILED,
   NO_MACRO_EDITS,
+  NO_SYNTACTICAL_VALIDITY_EDITS,
+  PARSED_WITH_ERRORS,
   VALIDATED,
+  VALIDATING,
 } from '../constants/statusCodes.js'
 
 import './ViewButton.css'
@@ -29,7 +28,13 @@ function InstitutionViewButton({
 
   if (isClosed && code <= CREATED) return null
   if (code === FAILED || isStalled) {
-    return <RefileButton className='ViewButton' institution={institution} />
+    return (
+      <RefileButton
+        className='ViewButton'
+        institution={institution}
+        text='Restart and upload a new file'
+      />
+    )
   }
   if (code <= CREATED) {
     text = `Upload your ${isBeta() ? 'test file' : 'official file'}`
@@ -46,7 +51,7 @@ function InstitutionViewButton({
     code !== 8 &&
     code !== 12
   ) {
-    text = 'Review edits'
+    text = 'Continue filing'
   } else if (code === VALIDATED || code === NO_MACRO_EDITS) {
     text = 'Review summary'
   } else if (code === 8 || code === 12) {
