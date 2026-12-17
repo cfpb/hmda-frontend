@@ -109,6 +109,7 @@ export function addLocalhostIntercepts() {
   routes.forEach((route) => {
     cy.intercept(route, (req) => {
       req.url = req.url.replace(LOCAL_HOST, PROD_API_HOST)
+      req.headers.host = new URL(req.url).host
       req.continue()
     })
   })
@@ -116,10 +117,12 @@ export function addLocalhostIntercepts() {
   // Geographic data files for maps (/2025/county.json, etc.)
   cy.intercept('/**/county.json', (req) => {
     req.url = req.url.replace(LOCAL_HOST, PROD_API_HOST)
+    req.headers.host = new URL(req.url).host
     req.continue()
   })
   cy.intercept('/**/state.json', (req) => {
     req.url = req.url.replace(LOCAL_HOST, PROD_API_HOST)
+    req.headers.host = new URL(req.url).host
     req.continue()
   })
 }

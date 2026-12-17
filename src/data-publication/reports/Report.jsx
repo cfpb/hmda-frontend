@@ -1,4 +1,4 @@
-import parse from 'csv-parse'
+import { parse } from 'csv-parse'
 import fileSaver from 'file-saver'
 import React from 'react'
 import { getDefaultConfig, isProd } from '../../common/configUtils'

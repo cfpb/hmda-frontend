@@ -126,7 +126,7 @@ The [HMDA Documentation](https://ffiec.cfpb.gov/documentation/) site provides pr
 
 ### Requirements
 
-- Node >= v20.8.0
+- Node >= v24
 - Yarn berry >= v4.0.2
 
 ### Installation
