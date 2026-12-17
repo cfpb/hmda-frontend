@@ -60,7 +60,7 @@ export const mapsURL = (host, queryStr) =>
  * Extract the String value of the selected <option> of a <select> element
  * @param jqueryInitObj Cypress jQuery select object
  * @param defaultValue Value returned if no selection has been made
- * */
+ **/
 export function getSelectedOptionValue(jqueryInitObj, defaultValue) {
   if (
     !jqueryInitObj ||
@@ -109,7 +109,7 @@ export function addLocalhostIntercepts() {
   routes.forEach((route) => {
     cy.intercept(route, (req) => {
       req.url = req.url.replace(LOCAL_HOST, PROD_API_HOST)
-      req.headers.host = new URL(PROD_API_HOST).host
+      req.headers.host = new URL(req.url).host
       req.continue()
     })
   })
@@ -117,12 +117,12 @@ export function addLocalhostIntercepts() {
   // Geographic data files for maps (/2025/county.json, etc.)
   cy.intercept('/**/county.json', (req) => {
     req.url = req.url.replace(LOCAL_HOST, PROD_API_HOST)
-    req.headers.host = new URL(PROD_API_HOST).host
+    req.headers.host = new URL(req.url).host
     req.continue()
   })
   cy.intercept('/**/state.json', (req) => {
     req.url = req.url.replace(LOCAL_HOST, PROD_API_HOST)
-    req.headers.host = new URL(PROD_API_HOST).host
+    req.headers.host = new URL(req.url).host
     req.continue()
   })
 }
