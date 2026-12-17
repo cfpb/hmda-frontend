@@ -1,4 +1,25 @@
 ---
+date: 12/17/26
+type: correction
+product: documentation
+---
+An update was made to the 2027 Filing instructions Guide. The characters "$" and "/" were added to quality edit Q660-3 was updated to trigger for Federal Agency and Federal Taxpayer Identification Number only. The syntactical edit S303 was updated to trigger for LEI cases only. [2027 Online Filing Instructions Guide (FIG)](https://ffiec.cfpb.gov/documentation/fig/2027/overview)
+
+---
+date: 12/17/26
+type: correction
+product: documentation
+---
+An update was made to the 2026 Filing instructions Guide as well as the 2026 HMDA Platform. The quality edit Q303 was updated to trigger for Federal Agency and Federal Taxpayer Identification Number only. The syntactical edit S303 was updated to trigger for LEI cases only. [2026 Online Filing Instructions Guide (FIG)](https://ffiec.cfpb.gov/documentation/fig/2026/overview)
+
+---
+date: 11/27/26
+type: correction
+product: datasets
+---
+A limited number of financial institutions were reported as not displaying when certain filters were applied while using the HMDA Data Browser Dataset Filtering Tool. This issue has been resolved and the institutions are now appearing as expected. [Data Browser](https://ffiec.cfpb.gov/data-browser/data/)
+
+---
 date: 11/18/26
 type: release
 product: documentation
