@@ -1,12 +1,12 @@
-import{a5 as reactExports,G as getDefaultExportFromCjs,Z as jsxRuntimeExports,W as iconSprite,w as commonjsRequire,a1 as ordinal,aR as useHistory,aS as useLocation,k as Switch,i as Route,c as LoadingIcon}from"./index-5nD7L4Ye.js";import{M as Markdown}from"./index-Bbo0cTow.js";import{B as Buffer}from"./index-CgqXENQe.js";function useRemoteMarkdown(a,f={}){const[m,s]=reactExports.useState(f.defaultData),[h,d]=reactExports.useState(!1),[g,b]=reactExports.useState(null),{forceFetch:l}=f,u=l||window.location.host.indexOf("localhost")<0;return reactExports.useEffect(()=>{u&&(d(!0),b(null),fetch(a).then(i=>i.ok?i.text():Promise.reject(i)).then(i=>{f.transformReceive?s(f.transformReceive(i)):s(i),d(!1)}).catch(i=>{const{status:t,statusText:r}=i;d(!1),b(f.errorMsg||`Error: ${t} - ${r}`)}))},[]),[m,h,g]}const defaultChangeLog=`---
-date: 12/16/26
+import{a5 as reactExports,G as getDefaultExportFromCjs,Z as jsxRuntimeExports,W as iconSprite,w as commonjsRequire,a1 as ordinal,aR as useHistory,aS as useLocation,k as Switch,i as Route,c as LoadingIcon}from"./index-DHJ4pLL3.js";import{M as Markdown}from"./index-DFVUWQP0.js";import{B as Buffer}from"./index-CgqXENQe.js";function useRemoteMarkdown(a,f={}){const[m,s]=reactExports.useState(f.defaultData),[h,d]=reactExports.useState(!1),[g,b]=reactExports.useState(null),{forceFetch:l}=f,u=l||window.location.host.indexOf("localhost")<0;return reactExports.useEffect(()=>{u&&(d(!0),b(null),fetch(a).then(i=>i.ok?i.text():Promise.reject(i)).then(i=>{f.transformReceive?s(f.transformReceive(i)):s(i),d(!1)}).catch(i=>{const{status:t,statusText:r}=i;d(!1),b(f.errorMsg||`Error: ${t} - ${r}`)}))},[]),[m,h,g]}const defaultChangeLog=`---
+date: 12/17/26
 type: correction
 product: documentation
 ---
 An update was made to the 2027 Filing instructions Guide. The characters "$" and "/" were added to quality edit Q660-3 was updated to trigger for Federal Agency and Federal Taxpayer Identification Number only. The syntactical edit S303 was updated to trigger for LEI cases only. [2027 Online Filing Instructions Guide (FIG)](https://ffiec.cfpb.gov/documentation/fig/2027/overview)
 
 ---
-date: 12/16/26
+date: 12/17/26
 type: correction
 product: documentation
 ---
@@ -777,7 +777,7 @@ type: release
 product: documentation
 ---
 The Documentation for 2020 Annual and Quarterly filing deadlines has been released.
-`,PRODUCT_NAMES={mlar:"Modified LAR",datasets:"National Datasets",reports:"Reports",documentation:"Documentation",tools:"HMDA Tools",filing:"HMDA Filing"},PRODUCTS=Object.keys(PRODUCT_NAMES),CATEGORIES={correction:{order:4},update:{order:3},release:{order:2},announcement:{order:1}},PUB_CHANGELOG_URL="https://raw.githubusercontent.com/cfpb/hmda-frontend/a1b1b2f16d806b2d72cfa9e1c52b2fdd0fcd9551/src/updates-notes/change-log.md",DEFAULT_FILTERS={type:[],product:[],keywords:[]},FILTER_OPTIONS={PRODUCT:PRODUCTS.map(a=>({value:a,type:"product"})),TYPE:Object.keys(CATEGORIES).sort((a,f)=>CATEGORIES[a].order-CATEGORIES[f].order).map(a=>({value:a,type:"type"}))};var mark$2={exports:{}};/*!***************************************************
+`,PRODUCT_NAMES={mlar:"Modified LAR",datasets:"National Datasets",reports:"Reports",documentation:"Documentation",tools:"HMDA Tools",filing:"HMDA Filing"},PRODUCTS=Object.keys(PRODUCT_NAMES),CATEGORIES={correction:{order:4},update:{order:3},release:{order:2},announcement:{order:1}},PUB_CHANGELOG_URL="https://raw.githubusercontent.com/cfpb/hmda-frontend/d16b77c66f84d9ba71c507c2e85db93fcdd1e116/src/updates-notes/change-log.md",DEFAULT_FILTERS={type:[],product:[],keywords:[]},FILTER_OPTIONS={PRODUCT:PRODUCTS.map(a=>({value:a,type:"product"})),TYPE:Object.keys(CATEGORIES).sort((a,f)=>CATEGORIES[a].order-CATEGORIES[f].order).map(a=>({value:a,type:"type"}))};var mark$2={exports:{}};/*!***************************************************
 * mark.js v8.11.1
 * https://markjs.io/
 * Copyright (c) 2014–2018, Julian Kühnel
