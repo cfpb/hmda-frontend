@@ -1,0 +1,67 @@
+.confirmation-modal {
+  border-radius: 4px;
+  max-width: 92vw;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 3rem;
+  width: 62rem;
+}
+
+.confirmation-modal .modal-heading {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.confirmation-modal .modal-heading svg {
+  fill: #12182b;
+  flex-shrink: 0;
+  height: 3.2rem;
+  width: 3.2rem;
+}
+
+.confirmation-modal h2 {
+  color: #12182b;
+  margin: 0;
+}
+
+.confirmation-modal .modal-heading .notice {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+
+.confirmation-modal hr {
+  border-top-color: #1b1b1b;
+  margin: 2.4rem 0 2.8rem;
+}
+
+.confirmation-modal .modal-contents {
+  padding: 0;
+}
+
+.confirmation-modal .modal-contents p {
+  line-height: 1.5;
+  margin-bottom: 2.4rem;
+}
+
+.confirmation-modal .confirm-button {
+  background-color: #a6241a;
+  padding: 1.4rem 2rem;
+}
+
+.confirmation-modal .confirm-button:hover,
+.confirmation-modal .confirm-button:active {
+  background-color: #8a1e16;
+}
+
+.confirmation-modal .button-link {
+  color: #285d9d;
+}
+
+@media (max-width: 500px) {
+  .confirmation-modal {
+    height: auto;
+    padding: 2rem;
+    width: 100%;
+  }
+}

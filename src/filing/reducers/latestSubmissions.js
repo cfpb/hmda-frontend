@@ -47,6 +47,8 @@ export default (state = defaultLatestSubmissions, action) => {
             macroVerified:
               action.macroVerified || defaultSubmission.macroVerified,
             isStalled: action.isStalled,
+            end: action.end,
+            signerUsername: action.signerUsername,
           },
         },
       }

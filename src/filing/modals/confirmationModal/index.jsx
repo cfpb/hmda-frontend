@@ -1,9 +1,12 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
-import RefileText from './RefileText.jsx'
+import Icon from '../../../common/uswds/components/Icon.jsx'
 import { isBeta } from '../../../common/Beta.jsx'
+import { SIGNED } from '../../constants/statusCodes.js'
+import RefileText from './RefileText.jsx'
 
 import '../Modal.css'
+import './ConfirmationModal.css'
 
 let _focusButton = function () {
   return this.confirmButton.focus()
@@ -52,7 +55,7 @@ export default class ModalConfirm extends Component {
       newFile,
       hideConfirmModal,
       triggerRefile,
-      institution,
+      previousSubmission,
     } = this.props
 
     // get the page
@@ -61,9 +64,15 @@ export default class ModalConfirm extends Component {
     if (!filingPeriod || !lei || !hideConfirmModal || !triggerRefile)
       return null
 
-    const dataOfficialVsTest = isBeta() ? 'HMDA test' : 'official HMDA'
-
-    const headerOfficialVsTest = isBeta() ? (
+    const beta = isBeta()
+    const isRestart = code !== SIGNED
+    const heading = isRestart
+      ? `Restart and upload a new ${beta ? 'test ' : ''}LAR file?`
+      : `Refile with a new ${beta ? 'test ' : ''}LAR?`
+    const confirmText = isRestart
+      ? `Yes, restart and upload a new ${beta ? 'test ' : ''}file`
+      : `Yes, start refiling and upload a new ${beta ? 'test ' : ''}file`
+    const environmentNotice = beta ? (
       <h3 className='notice test'>For Testing Purposes Only</h3>
     ) : (
       <h3 className='notice official'>Official Submission</h3>
@@ -73,19 +82,21 @@ export default class ModalConfirm extends Component {
       <div
         className={`modal-blurred-blocker${showing ? ' showing-blurred-blocker' : ''}`}
       >
-        <section role='dialog' className='modal'>
-          <span className='inline space-between'>
-            <h2>Upload a new file?</h2>
-            {headerOfficialVsTest}
-          </span>
+        <section role='dialog' className='modal confirmation-modal'>
+          <div className='modal-heading'>
+            <Icon iconName='error' />
+            <h2>{heading}</h2>
+            {environmentNotice}
+          </div>
           <hr />
           <div className='modal-contents'>
             <RefileText
-              code={code}
+              isRestart={isRestart}
               filingPeriod={filingPeriod}
-              institution={institution}
+              previousSubmission={previousSubmission}
             />
             <button
+              className='confirm-button'
               tabIndex={showing ? 0 : -1}
               onClick={(e) => {
                 e.preventDefault()
@@ -98,11 +109,11 @@ export default class ModalConfirm extends Component {
               }}
               ref={(button) => (this.confirmButton = button)}
             >
-              Yes, replace {dataOfficialVsTest} data.
+              {confirmText}
             </button>
             <button
               tabIndex={showing ? 0 : -1}
-              className='button-link text-small'
+              className='button-link'
               onClick={(e) => {
                 e.preventDefault()
                 hideConfirmModal()
@@ -113,7 +124,7 @@ export default class ModalConfirm extends Component {
               }}
               ref={(a) => (this.hideLink = a)}
             >
-              No, take me back.
+              No, take me back
             </button>
           </div>
         </section>
@@ -130,4 +141,5 @@ ModalConfirm.propTypes = {
   showing: PropTypes.bool,
   code: PropTypes.number,
   newFile: PropTypes.object,
+  previousSubmission: PropTypes.object,
 }

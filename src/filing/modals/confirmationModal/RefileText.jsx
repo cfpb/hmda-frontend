@@ -1,99 +1,67 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { VALIDATING, SIGNED } from '../../constants/statusCodes.js'
 import { isBeta } from '../../../common/Beta.jsx'
+import { formatPeriodLabel } from '../../api/utils.js'
+import { formatReceiptTime } from '../../utils/date.js'
 
 import './RefileText.css'
 
-export const getStatus = (code, filingPeriod) => {
-  let status
-  let appendComplete = null
+const fallbackNotice =
+  'Your previously accepted filing will remain your official filing until you complete, sign, and submit a new filing.'
 
-  if (code > VALIDATING) {
-    status = 'is in progress'
-    if (code === SIGNED) status = 'has already been submitted.'
-  }
+function previousFilingNotice(previousSubmission, filingPeriod) {
+  const { end, signerUsername } = previousSubmission || {}
 
-  if (code === SIGNED) {
-    appendComplete =
-      ' Resubmissions are not complete until you clear and/or verify all edits and submit the signed replacement data'
-  }
+  if (!end) return fallbackNotice
 
-  const message = status ? (
-    <>
-      <br />
-      <p>
-        HMDA data for{' '}
-        <strong>
-          {filingPeriod} {status}
-        </strong>
-        {appendComplete}.
-      </p>
-    </>
-  ) : null
+  const accepted = `accepted on ${formatReceiptTime(end)}`
+  const details = signerUsername
+    ? `, signed by ${signerUsername}, and ${accepted}`
+    : `, ${accepted}`
 
-  return message
+  return `Your completed ${formatPeriodLabel(filingPeriod)} filing${details} will remain your official filing until you complete, sign, and submit a new filing.`
 }
 
 function BetaInfoBlock() {
   return (
-    <>
-      <span className='notice-wrapper'>
-        <p className='usa-font-lead'>
-          <b className='emphasized urgent'>Note: </b>Official HMDA data must be
-          submitted on the live{' '}
-          <a href='https://ffiec.cfpb.gov' target='_blank' rel='noreferrer'>
-            HMDA Platform.
-          </a>
-        </p>
-      </span>
-      <br />
-    </>
+    <p>
+      <b className='emphasized urgent'>Note: </b>Official HMDA data must be
+      submitted on the live{' '}
+      <a href='https://ffiec.cfpb.gov' target='_blank' rel='noreferrer'>
+        HMDA Platform.
+      </a>
+    </p>
   )
 }
 
-function WarningDataWillBeDeleted({ institution, filingPeriod }) {
-  return (
-    !isBeta() && (
-      <>
-        <br />
-        <span className='notice-wrapper'>
-          <p className='usa-font-lead'>
-            The previously submitted {filingPeriod} HMDA data for{' '}
-            <span className='bold'>{institution.name} </span>
-            <span className='emphasized urgent nowrap'>
-              will be deleted and cannot be recovered
-            </span>{' '}
-            if you choose to proceed.
-          </p>
-        </span>
-      </>
-    )
-  )
-}
-
-function RefileText(props) {
-  const { institution, code, filingPeriod } = props
-  const dataOfficialVsTest = isBeta() ? 'HMDA test data' : 'official HMDA data'
+function RefileText({ isRestart, filingPeriod, previousSubmission }) {
+  const action = isRestart ? 'restart the filing process' : 'start a refiling'
+  const beta = isBeta()
+  const notice =
+    !isRestart && !beta
+      ? previousFilingNotice(previousSubmission, filingPeriod)
+      : null
 
   return (
     <div className='RefileText'>
-      {isBeta() && <BetaInfoBlock />}
-      <p className='usa-font-lead'>
-        Are you sure you want to replace your {dataOfficialVsTest} for this
-        filing?
+      {beta && <BetaInfoBlock />}
+      <p className='question'>
+        Are you sure you want to {action} for this period and upload a new LAR
+        file?
       </p>
-      {!isBeta() && getStatus(code, filingPeriod)}
-      <WarningDataWillBeDeleted
-        institution={institution}
-        filingPeriod={filingPeriod}
-      />
+      <p>
+        Progress on incomplete filings will be lost and you won’t have access to
+        previously uploaded LAR files, so please keep copies for your records.
+      </p>
+      {notice && <p>{notice}</p>}
     </div>
   )
 }
 
 RefileText.propTypes = {
-  code: PropTypes.number.isRequired,
+  isRestart: PropTypes.bool,
+  filingPeriod: PropTypes.string,
+  previousSubmission: PropTypes.object,
 }
 
 export default RefileText

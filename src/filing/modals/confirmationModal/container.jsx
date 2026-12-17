@@ -9,27 +9,38 @@ import selectFile from '../../actions/selectFile.js'
 import fetchUpload from '../../actions/fetchUpload.js'
 import processFileErrors from '../../actions/processFileErrors.js'
 import checkFileErrors from '../../utils/checkFileErrors.js'
+import { SIGNED, UNINITIALIZED } from '../../constants/statusCodes.js'
 import ConfirmationModal from './index.jsx'
 
 export function mapStateToProps(state) {
-  const { lei } = state.app
-  const { showing } = state.app.confirmation
-  const { filingPeriod } = state.app
-  const { code } = state.app.submission.status
-  const { newFile } =
-    state.app.upload[lei] || state.app.upload.__DEFAULT_UPLOAD__
-  const institution =
-    lei &&
-    state.app.institutions.fetched &&
-    state.app.institutions.institutions[lei]
+  const { lei, filingPeriod, confirmation, upload, submission } = state.app
+  const latest = (state.app.latestSubmissions || {}).latestSubmissions || {}
+  const latestSubmission = latest[lei]
+  const current =
+    submission.id && submission.id.lei === lei
+      ? submission
+      : latestSubmission || submission
+  const filings = state.app.filings || {}
+  const filing = filings[lei] || {}
+  const pages = filing.submissionPages || {}
+  const submissionCandidates = [
+    ...Object.values(pages).flat(),
+    current,
+    latestSubmission,
+  ]
+  const previousSubmission = submissionCandidates.find((candidate) => {
+    if (!candidate || !candidate.status) return false
+    return candidate.status.code === SIGNED
+  })
+  const { newFile } = upload[lei] || upload.__DEFAULT_UPLOAD__
 
   return {
     lei,
     filingPeriod,
-    code,
-    showing,
+    code: (current.status || {}).code || UNINITIALIZED,
+    showing: confirmation.showing,
     newFile,
-    institution,
+    previousSubmission,
   }
 }
 
