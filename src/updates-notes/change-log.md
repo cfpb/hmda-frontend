@@ -6,7 +6,7 @@ product: documentation
 An update was made to the 2027 Filing instructions Guide. The characters "$" and "/" were added to quality edit Q660-3 was updated to trigger for Federal Agency and Federal Taxpayer Identification Number only. The syntactical edit S303 was updated to trigger for LEI cases only. [2027 Online Filing Instructions Guide (FIG)](https://ffiec.cfpb.gov/documentation/fig/2027/overview)
 
 ---
-date: 12/16/26
+date: 12/17/26
 type: correction
 product: documentation
 ---
