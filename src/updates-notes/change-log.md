@@ -1,5 +1,12 @@
 ---
 date: 12/17/26
+type: announcement
+product: tools
+---
+In light of the federal holidays from Thursday, December 24 to Friday, December 25, the CFPB is publishing for the week of 12/28/2026 the APORs for fixed rate and adjustable rate loans on Wednesday, December 23, based on the APORs from the prior week. This is consistent with the current APOR methodology.
+
+---
+date: 12/17/26
 type: correction
 product: documentation
 ---
