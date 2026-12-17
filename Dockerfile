@@ -1,4 +1,4 @@
-FROM node:20-alpine3.23 AS build-stage
+FROM node:24-alpine3.23 AS build-stage
 WORKDIR /usr/src/app
 ARG DOCKER_TAG="latest"
 
