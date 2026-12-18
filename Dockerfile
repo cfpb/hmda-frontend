@@ -1,4 +1,4 @@
-FROM node:24-alpine3.23 AS build-stage
+FROM node:24-alpine3.25 AS build-stage
 WORKDIR /usr/src/app
 ARG DOCKER_TAG="latest"
 
@@ -41,7 +41,7 @@ COPY --from=build-stage  /usr/src/app/ca-certificates.crt /etc/ssl/certs/ca-cert
 RUN apk del --no-network nginx-module-xslt nginx-module-njs libxslt libxml2
 
 ENV NGINX_USER=svc_nginx_hmda
-RUN apk update && apk upgrade
+RUN apk update && apk upgrade && apk add "busybox>=1.37.0-r35" "busybox-binsh>=1.37.0-r35" "ssl_client>=1.37.0-r35"
 RUN rm -rf /etc/nginx/conf.d
 COPY nginx /etc/nginx
 COPY --from=build-stage /usr/src/app/dist /usr/share/nginx/html
