@@ -1,1 +1,0 @@
-import{aX as o,Z as t,k as n,g as e,i,d as a}from"./index-De-hmbWe.js";function s(){return t.jsxs(n,{children:[t.jsx(e,{exact:!0,path:"/documentation",to:window.location.assign(`${window.location.origin}/documentation/category/frequently-asked-questions`)}),t.jsx(i,{component:a})]})}const r=o(s);export{r as default};
