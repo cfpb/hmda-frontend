@@ -2,6 +2,12 @@
   "name": "prod",
   "announcement": [
     {
+      "message": "We will be performing scheduled system maintenance on December 22 from 8PM - 8:30PM EST. During this time users will be unable to log in to the Filing application or create new accounts.",
+      "type": "warning",
+      "heading": "Scheduled Maintenance",
+      "link": null
+    },
+    {
       "heading": "APOR Release Notice during 2026 Federal Holidays",
       "message": "In light of the federal holidays from Thursday, December 24 to Friday, December 25, the CFPB is publishing for the week of 12/28/2026 the APORs for fixed rate and adjustable rate loans on Wednesday, December 23, based on the APORs from the prior week. This is consistent with the current APOR methodology.",
       "type": "warning"
@@ -28,7 +34,12 @@
   "publicationReleaseYear": "2025",
   "mlarReleaseYear": "2025",
   "maintenanceMode": false,
-  "filingAnnouncement": null,
+  "filingAnnouncement": {
+    "message": "We will be performing scheduled system maintenance on December 22 from 8PM - 8:30PM EST. During this time users will be unable to log in to the Filing application or create new accounts.",
+    "type": "warning",
+    "heading": "Scheduled Maintenance",
+    "endDate": null
+  },
   "ffvtAnnouncement": null,
   "dataPublicationYears": {
     "shared": [
