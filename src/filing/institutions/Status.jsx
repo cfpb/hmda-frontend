@@ -28,17 +28,20 @@ const defaultSubmission = (closed) => ({
   },
 })
 
+// Does a previous `SIGNED` submission exist and is the current submission not `SIGNED`?
+const isRefileInProgress = (code, previousSignedSubmission) =>
+  previousSignedSubmission !== undefined && code !== SIGNED
+
 // The little badge at the top of institution cards
-export function statusBadge(submission, filing, isClosed) {
+export function statusBadge(submission, previousSignedSubmission, isClosed) {
   const currSubmission =
     submission.status.code !== UNINITIALIZED
       ? submission
       : defaultSubmission(isClosed)
   const { code } = currSubmission.status
-  const refileInProgress =
-    filing && filing.status && filing.status.code === 3 && code !== SIGNED
 
-  if (refileInProgress) return { text: 'Refiling in progress', type: 'info' }
+  if (isRefileInProgress(code, previousSignedSubmission))
+    return { text: 'Refiling in progress', type: 'info' }
   if (code === SIGNED) return { text: 'Accepted', type: 'success' }
   if (code === FAILED || currSubmission.isStalled)
     return { text: 'Upload failed', type: 'warning' }
@@ -50,8 +53,16 @@ export function statusBadge(submission, filing, isClosed) {
   return { text: 'In progress', type: 'info' }
 }
 
-export function StatusBadge({ submission, filing, isClosed }) {
-  const { text, type } = statusBadge(submission, filing, isClosed)
+export function StatusBadge({
+  submission,
+  previousSignedSubmission,
+  isClosed,
+}) {
+  const { text, type } = statusBadge(
+    submission,
+    previousSignedSubmission,
+    isClosed,
+  )
   return <span className={`status-badge status-badge--${type}`}>{text}</span>
 }
 
@@ -75,12 +86,7 @@ function statusStep(submission, isClosed, qualityOverride) {
   return null
 }
 
-function InstitutionStatus({
-  submission,
-  filing,
-  isClosed,
-  previousSubmission,
-}) {
+function InstitutionStatus({ submission, isClosed, previousSignedSubmission }) {
   const currSubmission =
     submission.status.code !== UNINITIALIZED
       ? submission
@@ -92,8 +98,7 @@ function InstitutionStatus({
     currSubmission.qualityExists &&
     !currSubmission.qualityVerified
   const submitOverride = code === NO_MACRO_EDITS
-  const refileInProgress =
-    filing && filing.status && filing.status.code === 3 && code !== SIGNED
+  const refileInProgress = isRefileInProgress(code, previousSignedSubmission)
 
   let heading = message
   let body = description
@@ -120,7 +125,7 @@ function InstitutionStatus({
           <h4>
             You have an already accepted filing and a refiling in progress
           </h4>
-          <p>{refileNotice(previousSubmission)}</p>
+          <p>{refileNotice(previousSignedSubmission)}</p>
         </div>
       ) : null}
       <h4>
@@ -132,13 +137,13 @@ function InstitutionStatus({
 }
 
 // Customized refile notice with their metadata and stuff
-function refileNotice(previousSubmission) {
+function refileNotice(previousSignedSubmission) {
   const fallback =
     'Your previously accepted filing will remain your official filing until you complete, sign, and submit a new filing.'
 
-  if (!previousSubmission) return fallback
+  if (!previousSignedSubmission) return fallback
 
-  const { signerUsername, end } = previousSubmission
+  const { signerUsername, end } = previousSignedSubmission
   const signedBy = signerUsername ? `, signed by ${signerUsername},` : ','
   const acceptedOn = end ? ` and accepted on ${ordinalHour(new Date(end))}` : ''
 
@@ -146,9 +151,8 @@ function refileNotice(previousSubmission) {
 }
 
 InstitutionStatus.propTypes = {
-  filing: PropTypes.object,
   submission: PropTypes.object,
-  previousSubmission: PropTypes.object,
+  previousSignedSubmission: PropTypes.object,
   isClosed: PropTypes.bool,
 }
 

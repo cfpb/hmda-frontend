@@ -18,7 +18,7 @@ function Institution({
   selectedPeriod,
 }) {
   const status = submission && submission.status
-  const previousSubmission = Object.values(submissionPages || {})
+  const previousSignedSubmission = Object.values(submissionPages || {})
     .flat()
     .find((s) => s.status && s.status.code === SIGNED)
 
@@ -39,7 +39,7 @@ function Institution({
               filingPeriod={filing.period || selectedPeriod.period}
               badge={
                 <StatusBadge
-                  filing={filing}
+                  previousSignedSubmission={previousSignedSubmission}
                   submission={submission}
                   isClosed={selectedPeriod.isClosed}
                 />
@@ -47,9 +47,8 @@ function Institution({
             />
 
             <InstitutionStatus
-              filing={filing}
               submission={submission}
-              previousSubmission={previousSubmission}
+              previousSignedSubmission={previousSignedSubmission}
               isClosed={selectedPeriod.isClosed}
             />
 
