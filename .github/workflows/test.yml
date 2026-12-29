@@ -42,7 +42,7 @@ jobs:
       - name: Run Cypress tests that work locally without requiring dynamic API calls
         env:
           CYPRESS_ENVIRONMENT: CI
-        run: yarn test-localhost
+        run: yarn test-localhost --browser chrome
 
       - name: Upload Cypress Artifacts on Failure
         uses: actions/upload-artifact@v4

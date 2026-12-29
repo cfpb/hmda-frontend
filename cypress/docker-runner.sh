@@ -12,7 +12,7 @@ curl https://raw.githubusercontent.com/cfpb/hmda-combined-documentation/main/cyp
 # Example: "cypress/e2e/data-browser/**,cypress/e2e/data-publication/**"
 if [[ -n "$CYPRESS_TEST_LIST" ]]; 
 then
-	yarn cypress run --spec ${CYPRESS_TEST_LIST} 2>&1 | tee  output_e2e.txt
+	yarn cypress run --browser chrome --spec ${CYPRESS_TEST_LIST} 2>&1 | tee  output_e2e.txt
 	if  grep -q "All specs passed!" "output_e2e.txt" ; then
 		post_success 'e2e testing' "output_e2e.txt"
 	else
@@ -24,7 +24,7 @@ fi
 # Only run Docusaurus in production
 if [[ "$CYPRESS_HOST" == *"ffiec.cfpb"* ]];
 then
-	yarn cypress run --spec "cypress/e2e/docusaurus/**" 2>&1 | tee  output_docusaurus_e2e.txt
+	yarn cypress run --browser chrome --spec "cypress/e2e/docusaurus/**" 2>&1 | tee  output_docusaurus_e2e.txt
 	if grep -q "All specs passed!" "output_docusaurus_e2e.txt" ; then
 		post_success 'Docusaurus e2e testing' "output_docusaurus_e2e.txt"
 	else
@@ -44,7 +44,7 @@ then
 		sed -i 's/494100/150000/' tmp.txt
 		mv tmp.txt ${LOAD_FILE}
 	fi
-	yarn cypress run --spec "cypress/e2e/load/**" 2>&1 | tee output_load.txt
+	yarn cypress run --browser chrome --spec "cypress/e2e/load/**" 2>&1 | tee output_load.txt
 	if  grep -q "All specs passed!" "output_load.txt" ; then
 		post_success 'Load testing' "output_load.txt"
 	else

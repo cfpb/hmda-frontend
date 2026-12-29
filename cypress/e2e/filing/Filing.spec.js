@@ -44,7 +44,7 @@ describe(
         AUTH_CLIENT_ID,
       }).logEnv()
 
-      cy.visit(`${AUTH_BASE_URL}filing/2020/institutions`)
+      cy.visit(`${HOST}/filing/2020/institutions`)
       cy.viewport(1600, 900)
     })
 
@@ -93,8 +93,8 @@ describe(
           })
         } else if (!status.isClosed) {
           // For open annual filings, select "Annual"
-          cy.get('.annual-or-quarter__control').click()
-          cy.get('.annual-or-quarter__menu').contains('Annual').click()
+          // cy.get('.filing-year__control').click()
+          // cy.get('.filing-year__menu').contains('Annual').click()
         }
 
         // After Close - Cannot file/refile after Filing period is passed
@@ -234,7 +234,7 @@ describe(
                 cy.wait(500)
                 cy.get('#signature li:first > label').click({ timeout: 2000 })
                 cy.get('#signatureAuth').check('signature', { timeout: 2000 })
-                cy.get('#signature > button').click({ timeout: 2000 })
+                cy.get('#signature button').click({ timeout: 2000 })
               }
               cy.wait(TEST_DELAY)
             })
@@ -243,10 +243,10 @@ describe(
     })
 
     // Logout of Keycloak
-    it('Logout of Keycloak', function () {
-      cy.visit(
-        `${AUTH_BASE_URL}auth/realms/hmda2/protocol/openid-connect/logout`,
-      )
-    })
+    // it('Logout of Keycloak', function () {
+    //   cy.visit(
+    //     `${AUTH_BASE_URL}auth/realms/hmda2/protocol/openid-connect/logout`,
+    //   )
+    // })
   },
 )

@@ -150,7 +150,7 @@ describe('Large Filer', { tags: ['@auth-required'] }, () => {
                 cy.wait(500)
                 cy.get('#signature li:first > label').click({ timeout: 2000 })
                 cy.get('#signatureAuth').check('signature', { timeout: 2000 })
-                cy.get('#signature > button').click({ timeout: 2000 })
+                cy.get('#signature button').click({ timeout: 2000 })
               }
               cy.wait(TEST_DELAY)
             })
