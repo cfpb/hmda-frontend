@@ -1,13 +1,18 @@
-import React from 'react'
 import PropTypes from 'prop-types'
-import CSVDownload from '../common/CSVContainer.jsx'
 import {
   CREATED,
-  NO_QUALITY_EDITS,
+  FAILED,
+  MACRO_EDITS,
   NO_MACRO_EDITS,
+  NO_QUALITY_EDITS,
+  PARSED_WITH_ERRORS,
+  QUALITY_EDITS,
   SIGNED,
-  VALIDATING,
+  SYNTACTICAL_VALIDITY_EDITS,
+  UNINITIALIZED,
+  VALIDATED,
 } from '../constants/statusCodes.js'
+import { ordinalHour } from '../utils/date.js'
 
 import './Status.css'
 
@@ -23,8 +28,69 @@ const defaultSubmission = (closed) => ({
   },
 })
 
-function InstitutionStatus({ submission, filing, isClosed }) {
-  const currSubmission = submission || defaultSubmission(isClosed)
+// Does a previous `SIGNED` submission exist and is the current submission not `SIGNED`?
+const isRefileInProgress = (code, previousSignedSubmission) =>
+  previousSignedSubmission !== undefined && code !== SIGNED
+
+// The little badge at the top of institution cards
+export function statusBadge(submission, previousSignedSubmission, isClosed) {
+  const currSubmission =
+    submission.status.code !== UNINITIALIZED
+      ? submission
+      : defaultSubmission(isClosed)
+  const { code } = currSubmission.status
+
+  if (isRefileInProgress(code, previousSignedSubmission))
+    return { text: 'Refiling in progress', type: 'info' }
+  if (code === SIGNED) return { text: 'Accepted', type: 'success' }
+  if (code === FAILED || currSubmission.isStalled)
+    return { text: 'Upload failed', type: 'warning' }
+  if (code === CREATED)
+    return isClosed
+      ? { text: 'No data submitted', type: 'warning' }
+      : { text: 'Ready to start', type: 'info' }
+  if (code === VALIDATED) return { text: 'Ready to submit', type: 'info' }
+  return { text: 'In progress', type: 'info' }
+}
+
+export function StatusBadge({
+  submission,
+  previousSignedSubmission,
+  isClosed,
+}) {
+  const { text, type } = statusBadge(
+    submission,
+    previousSignedSubmission,
+    isClosed,
+  )
+  return <span className={`status-badge status-badge--${type}`}>{text}</span>
+}
+
+// Step X of 5 for the status heading
+function statusStep(submission, isClosed, qualityOverride) {
+  const { code } = submission.status
+
+  if (code === SIGNED) return 'Step 5 of 5: Submission accepted'
+  if (code === CREATED)
+    return isClosed
+      ? 'Filing was not completed for this period'
+      : 'Step 1: Upload your LAR file to begin'
+  if (code === PARSED_WITH_ERRORS || code === SYNTACTICAL_VALIDITY_EDITS)
+    return 'Step 2 of 5: Syntactical and validity edits'
+  if (code === QUALITY_EDITS || (code === MACRO_EDITS && qualityOverride))
+    return 'Step 3 of 5: Quality edits'
+  if (code === MACRO_EDITS) return 'Step 4 of 5: Macro quality edits'
+  if (code === NO_MACRO_EDITS || code === VALIDATED)
+    return 'Step 5 of 5: Review and submit'
+
+  return null
+}
+
+function InstitutionStatus({ submission, isClosed, previousSignedSubmission }) {
+  const currSubmission =
+    submission.status.code !== UNINITIALIZED
+      ? submission
+      : defaultSubmission(isClosed)
   const { isStalled } = currSubmission
   const { code, message, description } = currSubmission.status
   const qualityOverride =
@@ -32,8 +98,7 @@ function InstitutionStatus({ submission, filing, isClosed }) {
     currSubmission.qualityExists &&
     !currSubmission.qualityVerified
   const submitOverride = code === NO_MACRO_EDITS
-  const refileInProgress =
-    filing && filing.status && filing.status.code === 3 && code !== SIGNED
+  const refileInProgress = isRefileInProgress(code, previousSignedSubmission)
 
   let heading = message
   let body = description
@@ -49,32 +114,45 @@ function InstitutionStatus({ submission, filing, isClosed }) {
       'Your financial institution has certified that the data is correct, but it has not been submitted yet.'
   }
 
+  if (isClosed && code === CREATED) {
+    body = 'The filing period is closed and no longer able to accept HMDA data.'
+  }
+
   return (
     <section className='status'>
-      <h4>{heading}</h4>
-      <p>{body}</p>
       {refileInProgress ? (
-        <p className='text-small'>
-          You have previously submitted a HMDA file and are in the process of
-          refiling. If you do not complete your current refiling process, your
-          original submission will be accepted for the current filing period.
-        </p>
-      ) : null}
-      {code > VALIDATING ? (
-        <div className='text-small' style={{ lineHeight: '1.5em' }}>
-          <CSVDownload
-            submission={currSubmission}
-            text='Download edit report'
-          />
+        <div className='refile-notice'>
+          <h4>
+            You have an already accepted filing and a refiling in progress
+          </h4>
+          <p>{refileNotice(previousSignedSubmission)}</p>
         </div>
       ) : null}
+      <h4>
+        {statusStep(currSubmission, isClosed, qualityOverride) || heading}
+      </h4>
+      <p>{body}</p>
     </section>
   )
 }
 
+// Customized refile notice with their metadata and stuff
+function refileNotice(previousSignedSubmission) {
+  const fallback =
+    'Your previously accepted filing will remain your official filing until you complete, sign, and submit a new filing.'
+
+  if (!previousSignedSubmission) return fallback
+
+  const { signerUsername, end } = previousSignedSubmission
+  const signedBy = signerUsername ? `, signed by ${signerUsername},` : ','
+  const acceptedOn = end ? ` and accepted on ${ordinalHour(new Date(end))}` : ''
+
+  return `Your completed filing${signedBy}${acceptedOn}, will remain your official filing until you complete, sign, and submit a new filing.`
+}
+
 InstitutionStatus.propTypes = {
-  filing: PropTypes.object,
   submission: PropTypes.object,
+  previousSignedSubmission: PropTypes.object,
   isClosed: PropTypes.bool,
 }
 

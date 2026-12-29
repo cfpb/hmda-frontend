@@ -27,6 +27,8 @@ export function HeaderOpen({ period, lateDate, endDate }) {
         </p>
         <p className='font-lead'>
           <HeaderDocsLink period={period} />{' '}
+        </p>
+        <p className='font-lead'>
           {!isBeta() && (
             <>
               The{' '}
@@ -38,6 +40,7 @@ export function HeaderOpen({ period, lateDate, endDate }) {
                 HMDA Beta Platform
               </a>{' '}
               is available to test your HMDA data prior to official submission.
+              <br />
               Our{' '}
               <a href='/tools/online-lar-formatting' target='_blank'>
                 Online LAR Formatting Tool
