@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import prodConfig from '../../common/constants/prod-config.json'
 import loginGovGrayLogo from '../images/login-gov-logo-gray.svg'
 import loginGovWhiteLogo from '../images/login-gov-logo-white.svg'
 import { login } from '../utils/keycloak.js'
@@ -109,7 +110,7 @@ const LoginHeader = ({
         </div>
 
         <div className='grid-col-12 desktop:grid-col'>
-          <FilingPeriodsCard timedGuards={config.timedGuards} />
+          <FilingPeriodsCard timedGuards={prodConfig.timedGuards} />
         </div>
       </div>
     </div>
