@@ -1,4 +1,11 @@
 ---
+date: 01/01/27
+type: announcement
+product: filing
+---
+The 2027 annual filing period is now open. Submissions of 2026 HMDA data will be considered timely if received on or before March 1, 2027.
+
+---
 date: 12/17/26
 type: announcement
 product: tools
